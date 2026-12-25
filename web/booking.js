@@ -70,7 +70,7 @@ function picker(admin) {
     const mine = ++turn
     pick(null)
     if (!service) return
-    const list = await api("GET", "/free?" + new URLSearchParams({ service: service.id, day }))
+    const list = await api("GET", (admin ? "/admin/free?" : "/free?") + new URLSearchParams({ service: service.id, day }))
     if (mine != turn) return
     $("times").replaceChildren(...list.map((one) => { const b = make("button", clock(one.starts_at)); b.type = "button"; b.setAttribute("aria-pressed", false); b.onclick = () => { mark($("times"), b); pick(one) }; return b }))
     if (!list.length) $("times").append(make("p", t("No free time on this day. Choose another day."), "empty"))
