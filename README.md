@@ -1,5 +1,7 @@
 # booking-ui: Pages for booking-api
 
+**[Example](https://sornisith.github.io/example/booking-ui)**
+
 Two pages for `booking-api`. The customer picks service, day and time on one page. The shop sees the plan of a day, services and days off.
 
 ![Book a time](screenshot.png)
